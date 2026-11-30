@@ -3,83 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>🇸🇬 Singapore Hill Climbers ⛰️</title>
+<title>Hill Climbers</title>
+<link rel="icon" type="image/png" href="__PHX64__">
 <style>
   :root{
-    --bg:#0a0e13; --card:#111922; --card2:#16212c; --line:#24323f; --ink:#e9eef2; --mute:#8b9ba7;
-    --red:#ef3340; --red2:#ff5d6c; --gold:#f5c542; --orchid:#d48bff; --jade:#3de0c0;
+    --bg:#080c11; --card:#0f1720; --card2:#15202b; --card3:#1b2835; --line:#22313d; --line2:#304352; --ink:#e9eef2; --mute:#8b9ba7; --soft:#b5c2cb;
+    --red:#ef3340; --red2:#ff5d6c; --gold:#f5c542; --orchid:#d48bff; --jade:#3de0c0; --r:14px;
+    --mark:linear-gradient(#ef3340 0 50%,#fff 50% 100%);
   }
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  header{padding:20px 22px 8px;max-width:1500px;margin:0 auto;display:flex;gap:14px;align-items:flex-start}
-  .mark{width:6px;align-self:stretch;background:linear-gradient(var(--red) 0 50%,#fff 50% 100%);border-radius:3px;min-height:48px}
-  h1{margin:0;font-size:27px;letter-spacing:-.01em}
-  h1 span{color:var(--red2)}
-  header p{margin:5px 0 0;color:var(--mute);max-width:880px}
-  main{max-width:1500px;margin:0 auto;padding:10px 22px 36px;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:18px;align-items:start}
-  @media (max-width:1000px){main{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px}
-  #stage{position:relative;overflow:hidden;height:min(72vh,740px);min-height:380px;touch-action:none;background:#0d2234;cursor:crosshair;border-radius:12px 12px 0 0}
+  html,body{margin:0;color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  body{background:radial-gradient(900px 420px at 78% -90px,rgba(239,51,64,.09),transparent 70%),var(--bg);min-height:100vh}
+  html.touring{overflow:hidden}
+  button{font:inherit}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  /* ---- header ---- */
+  .top{max-width:1500px;margin:0 auto;padding:30px 28px 14px;display:flex;gap:20px 28px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .brand{display:flex;gap:16px;align-items:stretch;min-width:0;flex:1 1 520px}
+  .mark{width:8px;border-radius:4px;background:var(--mark);flex:none;min-height:54px}
+  h1{margin:0;font-size:31px;letter-spacing:-.02em;line-height:1.1;font-weight:700}
+  h1 .hc{color:var(--red2)}
+  .intro{margin:8px 0 0;color:var(--soft);max-width:760px;font-size:15px}
+  .top-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .tabs{display:inline-flex;gap:4px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:999px}
+  .tab{border:0;background:none;color:var(--mute);font-weight:600;font-size:14px;padding:8px 18px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s;position:relative}
+  .tab:hover{color:var(--ink)}
+  .tab[aria-selected=true]{background:var(--red);color:#fff;box-shadow:0 6px 16px -8px rgba(239,51,64,.9)}
+  .tab.busy::after{content:'';position:absolute;right:6px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--gold);animation:pulse 1s infinite}
+  @keyframes pulse{50%{opacity:.2}}
+
+  /* ---- layout ---- */
+  main{max-width:1500px;margin:0 auto;padding:12px 28px 40px;display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:24px;align-items:start}
+  .col{display:flex;flex-direction:column;gap:24px;min-width:0}
+  .col.right{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding:0 4px 4px 0;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+  @media (max-width:1050px){
+    main{display:flex;flex-direction:column;gap:20px;padding:8px 16px 32px}
+    .col,.col.right{display:contents}
+    #mapcard{order:1} #scencard{order:2} #results{order:3} #settings{order:4} #climbers{order:5} #how{order:6}
+    .top{padding:22px 16px 10px}
+  }
+  .card{background:linear-gradient(180deg,var(--card) 0%,#0d151d 100%);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 14px 34px -22px rgba(0,0,0,.7)}
+
+  /* ---- map ---- */
+  #stage{position:relative;overflow:hidden;height:min(70vh,720px);min-height:380px;touch-action:none;background:#091119;cursor:crosshair;border-radius:var(--r) var(--r) 0 0}
   #map{position:absolute;inset:0;width:100%;height:100%;display:block}
   #stage.chase #map{animation:wobble .28s infinite}
   @keyframes wobble{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(3px,-2px) rotate(.35deg)}50%{transform:translate(-3px,2px) rotate(-.35deg)}75%{transform:translate(2px,3px) rotate(.25deg)}100%{transform:translate(0,0) rotate(0)}}
   @media (prefers-reduced-motion:reduce){#stage.chase #map{animation:none}}
-  #hover{position:absolute;left:10px;bottom:10px;background:rgba(10,14,19,.8);padding:4px 9px;border-radius:7px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;pointer-events:none}
-  #zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
-  #zoom button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:rgba(17,25,34,.92);font-size:18px;cursor:pointer;color:var(--ink)}
-  #toast{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);background:#e9eef2;color:#0a0e13;padding:7px 13px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:80%;text-align:center}
-  #toast.on{opacity:.96}
-  #loading{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);color:var(--mute)}
-  #cap{position:absolute;left:10px;top:10px;max-width:min(380px,calc(100% - 70px));background:rgba(10,14,19,.86);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:9px;padding:9px 30px 10px 12px;font-size:13px;display:none;backdrop-filter:blur(3px)}
-  #cap b{display:block;font-size:14px;margin-bottom:2px}
-  #cap .watch{color:var(--gold);margin-top:4px}
-  #cap button{position:absolute;right:4px;top:2px;background:none;border:0;color:var(--mute);font-size:18px;cursor:pointer}
-  #badge{position:absolute;right:56px;top:12px;background:var(--red);color:#fff;font-weight:700;padding:5px 11px;border-radius:999px;font-size:13px;display:none;box-shadow:0 0 0 3px rgba(239,51,64,.3)}
+  #hover{position:absolute;left:14px;bottom:16px;background:rgba(8,12,17,.78);padding:5px 10px;border-radius:8px;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums;pointer-events:none;backdrop-filter:blur(3px)}
+  #zoom{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:8px}
+  #zoom button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line2);background:rgba(15,23,32,.88);font-size:19px;cursor:pointer;color:var(--ink);backdrop-filter:blur(3px)}
+  #zoom button:hover{border-color:var(--soft)}
+  #toast{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);background:#e9eef2;color:#0a0e13;padding:8px 15px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:80%;text-align:center}
+  #toast.on{opacity:.97}
+  #loading{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);color:var(--soft);text-align:center;padding:24px;z-index:5}
+  #loading .ld{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:420px}
+  .spin{width:30px;height:30px;border:3px solid var(--line2);border-top-color:var(--red2);border-radius:50%;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #loading.err .spin{display:none}
+  #cap{position:absolute;left:14px;top:14px;max-width:min(400px,calc(100% - 84px));background:rgba(8,12,17,.88);border:1px solid var(--line2);border-left:3px solid var(--red);border-radius:12px;padding:12px 34px 13px 15px;font-size:13px;line-height:1.5;display:none;backdrop-filter:blur(4px)}
+  #cap b{display:block;font-size:14.5px;margin-bottom:3px}
+  #cap .watch{color:var(--gold);margin-top:6px}
+  #cap button{position:absolute;right:6px;top:4px;background:none;border:0;color:var(--mute);font-size:20px;cursor:pointer}
+  #badge{position:absolute;right:62px;top:16px;background:var(--red);color:#fff;font-weight:700;padding:6px 13px;border-radius:999px;font-size:13px;display:none;box-shadow:0 0 0 3px rgba(239,51,64,.3)}
   #stage.chase #badge{display:block}
-  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}
-  button.btn{font:inherit;border:1px solid var(--line);background:var(--card2);border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink)}
-  button.btn:hover{border-color:#3b5163}
-  button.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
-  button.btn:disabled{opacity:.45;cursor:not-allowed}
-  .sec{padding:12px 14px;border-top:1px solid var(--line)}
-  .sec h2{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);margin:0 0 9px}
-  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
-  .sc{text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer;color:var(--ink);font:inherit}
-  .sc:hover{border-color:var(--red2)} .sc.on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
-  .sc b{display:block;font-size:13.5px} .sc span{display:block;font-size:12px;color:var(--mute);margin-top:2px}
-  .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .chip{font-size:12.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card2);cursor:pointer;color:var(--ink)}
+  #prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.07)}
+  #progfill{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));transform-origin:0 50%;transform:scaleX(0)}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 20px;border-top:1px solid var(--line)}
+  .speed{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+  .speed input{width:130px}
+  kbd{font:11.5px ui-monospace,Menlo,monospace;border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:var(--soft)}
+
+  /* ---- buttons, sliders ---- */
+  .btn{border:1px solid var(--line2);background:var(--card2);border-radius:10px;padding:9px 15px;font-size:14px;cursor:pointer;color:var(--ink);transition:border-color .15s,background .15s,transform .06s}
+  .btn:hover{border-color:#4a6378;background:var(--card3)} .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:600;padding:9px 22px;box-shadow:0 8px 20px -10px rgba(239,51,64,.9)}
+  .btn.primary:hover{background:var(--red2);border-color:var(--red2)}
+  .btn.ghost{background:transparent}
+  .btn.sm{padding:5px 11px;font-size:12.5px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer;margin:0}
+  input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:var(--line2)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--red2);border:2px solid #0a0e13;margin-top:-6px;box-shadow:0 0 0 1px var(--red2)}
+  input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:var(--line2)}
+  input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--red2);border:2px solid #0a0e13}
+  input[type=range]:focus-visible{outline:none}
+  input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(245,197,66,.55)}
+  input[type=checkbox]{accent-color:var(--red);width:16px;height:16px}
+
+  /* ---- sections ---- */
+  .sec{padding:24px 26px}
+  .sec-h{margin-bottom:16px}
+  .sec-h h2{margin:0;font-size:17px;letter-spacing:-.01em}
+  .sec-h p{margin:4px 0 0;color:var(--mute);font-size:13.5px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px}
+  .sc{text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;color:var(--ink);transition:border-color .15s,transform .15s,background .15s}
+  .sc:hover{border-color:var(--red2);transform:translateY(-1px);background:var(--card3)}
+  .sc.on{border-color:var(--red);background:rgba(239,51,64,.08);box-shadow:inset 0 0 0 1px var(--red)}
+  .sc i{display:block;font:600 11px ui-monospace,Menlo,monospace;color:var(--red2);letter-spacing:.08em;margin-bottom:6px;font-style:normal}
+  .sc b{display:block;font-size:14.5px;line-height:1.3} .sc span{display:block;font-size:12.5px;color:var(--mute);margin-top:5px;line-height:1.4}
+  .places{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+  .places h3{margin:0 0 12px;font-size:13px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.07em}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:13px;padding:6px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--card2);cursor:pointer;color:var(--ink);transition:border-color .15s}
   .chip:hover{border-color:var(--gold)}
-  .panel{padding:14px 16px}
-  .panel h2{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);margin:0 0 10px}
-  .row{display:grid;grid-template-columns:118px 1fr 62px;gap:8px;align-items:center;margin:7px 0;font-size:14px}
-  .row output{font-variant-numeric:tabular-nums;text-align:right;color:var(--mute);font-size:12.5px}
-  input[type=range]{width:100%;accent-color:var(--red)}
-  input[type=checkbox]{accent-color:var(--red)}
-  .stack{display:flex;flex-direction:column;gap:14px}
+  .panel{padding:22px 24px}
+  .panel-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px}
+  .panel-h h2{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+  .note{font-size:12.5px;color:var(--mute);margin:10px 0 0;line-height:1.5}
+  #summary{font-size:14.5px;margin:0 0 14px}
   table{width:100%;border-collapse:collapse;font-size:13.5px}
-  th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left;font-weight:600;padding:0 4px 6px}
-  td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);text-align:left;font-weight:600;padding:0 6px 8px}
+  td{padding:10px 6px;border-top:1px solid var(--line);vertical-align:top}
   td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
   .dot{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
-  #summary{font-size:14px;margin:0 0 10px}
-  .note{font-size:12.5px;color:var(--mute);margin:8px 0 0}
-  details{padding:12px 16px;border-top:1px solid var(--line);font-size:13.5px;color:#b5c2cb}
-  details summary{cursor:pointer;font-weight:600;color:var(--ink)}
-  details p{margin:8px 0}
-  canvas#chart{width:100%;height:92px;display:block}
-  label.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:8px 0}
-  .sub{border-top:1px dashed var(--line);margin-top:10px;padding-top:6px}
-  .sub h3{margin:8px 0 2px;font-size:13px;color:var(--gold);font-weight:600}
-  .fname{font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
-  footer{max-width:1500px;margin:0 auto;padding:0 22px 30px;color:var(--mute);font-size:12.5px}
+  canvas#chart{width:100%;height:100px;display:block;margin-top:6px}
 
+  /* ---- settings groups ---- */
+  details.grp{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.015);margin:0 0 12px;font-size:14px}
+  details.grp>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;font-weight:600;color:var(--ink);user-select:none}
+  details.grp>summary::-webkit-details-marker{display:none}
+  details.grp>summary small{font-weight:400;color:var(--mute);font-size:12px}
+  details.grp>summary::after{content:'';margin-left:auto;width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s;margin-top:-3px}
+  details.grp[open]>summary::after{transform:rotate(-135deg);margin-top:3px}
+  .gbody{padding:0 16px 14px}
+  .row{display:grid;grid-template-columns:112px 1fr 56px;gap:12px;align-items:center;margin:12px 0;font-size:14px}
+  .row output{font-variant-numeric:tabular-nums;text-align:right;color:var(--mute);font-size:12.5px}
+  label.chk{display:flex;gap:10px;align-items:center;font-size:14px;margin:12px 0}
+  .fname{font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+
+  /* ---- how it works ---- */
+  details.how{padding:0}
+  details.how>summary{padding:22px 26px;cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;align-items:center}
+  details.how>summary::-webkit-details-marker{display:none}
+  details.how>summary::after{content:'';margin-left:auto;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+  details.how[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+  .hbody{padding:0 26px 24px;font-size:14px;color:var(--soft)}
+  .hbody p{margin:12px 0}
+  .hbody p b:first-child{color:var(--gold)}
+  .callout{margin:14px 0;padding:12px 16px;border-left:3px solid var(--red);background:rgba(239,51,64,.07);border-radius:0 10px 10px 0;color:#d3dce2}
   /* ---- meet the climbers ---- */
-  .lede{margin:0 0 12px;color:#b5c2cb;font-size:13.5px;max-width:820px}
+  .lede{margin:0 0 16px;color:#b5c2cb;font-size:13.5px;max-width:820px}
   .lede i{color:var(--ink)}
-  .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   @media (max-width:700px){.opts{grid-template-columns:1fr}}
-  .opt{background:var(--card2);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:10px;padding:11px 13px 12px;display:flex;flex-direction:column;gap:8px}
+  .opt{background:var(--card2);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px;padding:16px 18px 16px;display:flex;flex-direction:column;gap:11px}
   .opt .top{display:flex;align-items:center;gap:8px}
   .opt .top svg{flex:none;color:var(--c)}
   .opt h3{margin:0;font-size:16px;color:var(--c);letter-spacing:-.005em}
@@ -88,11 +157,35 @@
   .opt code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:6px;padding:4px 8px;color:var(--c);align-self:flex-start}
   .opt dl{margin:0;font-size:12.5px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;color:#b5c2cb}
   .opt dt{color:var(--mute);font-weight:600;white-space:nowrap} .opt dd{margin:0}
-  .opt .tryit{margin-top:auto;align-self:flex-start;font:inherit;font-size:12.5px;color:var(--c);background:none;border:1px solid var(--c);border-radius:999px;padding:3px 11px;cursor:pointer;opacity:.9}
-  .opt .tryit:hover{background:var(--c);color:#0a0e13;opacity:1}
-  details summary{font-size:14px}
-  details p b:first-child{color:var(--gold)}
-  .callout{margin:10px 0 4px;padding:9px 12px;border-left:3px solid var(--red);background:rgba(239,51,64,.07);border-radius:0 8px 8px 0;color:#d3dce2}
+
+  /* ---- tour ---- */
+  #tour{position:fixed;inset:0;z-index:1000}
+  #tour[hidden]{display:none}
+  #tour-hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(4,7,10,.8),0 0 0 2px var(--red2),0 0 28px 4px rgba(239,51,64,.35);transition:left .28s ease,top .28s ease,width .28s ease,height .28s ease;pointer-events:none}
+  #tour-pop{position:fixed;width:min(380px,calc(100vw - 24px));background:var(--card2);border:1px solid var(--line2);border-radius:16px;padding:20px 22px 18px;box-shadow:0 24px 60px -12px rgba(0,0,0,.8);transition:left .28s ease,top .28s ease}
+  #tour-count{font:600 11px ui-monospace,Menlo,monospace;color:var(--red2);letter-spacing:.1em;text-transform:uppercase}
+  #tour-pop h3{margin:6px 0 6px;font-size:19px;letter-spacing:-.01em}
+  #tour-pop p{margin:0 0 16px;color:var(--soft);font-size:14px;line-height:1.55}
+  .tour-nav{display:flex;align-items:center;gap:8px}
+  .tour-dots{display:flex;gap:5px;margin-right:auto;margin-left:6px}
+  .tour-dots i{width:6px;height:6px;border-radius:50%;background:var(--line2)} .tour-dots i.on{background:var(--red2)}
+  .linkbtn{background:none;border:0;color:var(--mute);cursor:pointer;padding:6px 4px;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+  .linkbtn:hover{color:var(--ink)}
+  @media (max-width:700px){#tour-pop{left:12px;right:12px;bottom:12px;top:auto;width:auto}}
+  /* ---- Phoenix icon (one embedded image, reused via --phx) ---- */
+  :root{--phx:url(__PHX128__)}
+  .phx{display:inline-block;width:1.6em;height:1.6em;vertical-align:-.45em;background:var(--phx) center/contain no-repeat;flex:none}
+  .phx.lg{width:56px;height:56px}
+  .phx.md{width:38px;height:38px}
+  .phxtag{display:inline-flex;align-items:center;gap:8px;color:var(--mute);font-size:12.5px;text-decoration:none}
+  .phxtag .phx{width:26px;height:26px;vertical-align:0}
+  .about .hire h2{display:flex;align-items:center;gap:10px}
+  .about .hire h2 .phx{width:30px;height:30px;vertical-align:0}
+  #tour-pop .phx.lg{display:block;margin:0 0 8px}
+  footer .phx{width:20px;height:20px;vertical-align:-5px;margin-right:6px}
+  .top-actions .phx{width:34px;height:34px}
+  .opt-note{display:flex;align-items:center;gap:8px;margin:12px 0 0;color:var(--mute);font-size:12.5px}
+  .opt-note .phx{width:22px;height:22px}
   /* ---- about / hiring ---- */
   .about{max-width:1500px;margin:0 auto;padding:0 22px 22px}
   .about .box{background:linear-gradient(135deg,var(--card) 0%,#14202b 100%);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:24px}
@@ -106,40 +199,60 @@
   .about .hire p.big{font-size:15px;color:var(--ink)}
   .about a.cta{display:inline-block;margin-top:4px;background:var(--red);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:600;font-size:13.5px}
   .about a.cta:hover{background:var(--red2)}
+
+  footer{max-width:1500px;margin:0 auto;padding:0 28px 34px;color:var(--mute);font-size:12.5px}
+  .about{padding:0 28px 24px}
+  @media (max-width:1050px){.about{padding:0 16px 20px} footer{padding:0 16px 30px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="mark"></div>
-  <div>
-    <h1>Singapore <span>Hill Climbers</span></h1>
-    <p>Four optimizers, one island. Loss is negative elevation, so every hilltop is a local minimum and Bukit Timah Hill is the global one. Tap the map to drop a start, or try a scenario below.</p>
+<header class="top">
+  <div class="brand">
+    <div class="mark" id="mark"></div>
+    <div>
+      <h1><span id="rname">Singapore</span> <span class="hc">Hill Climbers</span></h1>
+      <p class="intro" id="intro"></p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="phx" role="img" aria-label="Phoenix" title="Phoenix"></span>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="City"></nav>
+    <button class="btn ghost" id="tourbtn" title="A 30-second walkthrough">&#9432; Tour</button>
   </div>
 </header>
 
 <main>
-  <section class="card" style="overflow:hidden">
-    <div id="stage">
-      <canvas id="map"></canvas>
-      <div id="hover">hover the map</div>
-      <div id="zoom"><button id="zin" title="Zoom in">+</button><button id="zout" title="Zoom out">&minus;</button><button id="zfit" title="Fit" style="font-size:13px">fit</button></div>
-      <div id="cap"><button id="capx" title="Dismiss">&times;</button><b id="captitle"></b><div id="capbody"></div><div class="watch" id="capwatch"></div></div>
-      <div id="badge">Benny Hill mode</div>
-      <div id="toast"></div>
-      <div id="loading">Loading terrain&hellip;</div>
-    </div>
-    <div class="bar">
-      <button class="btn primary" id="play">&#9654; Play</button>
-      <button class="btn" id="replay">&#8634; Replay</button>
-      <button class="btn" id="skip">Skip to end</button>
-      <button class="btn" id="rand">Random start</button>
-      <span style="flex:1"></span>
-      <label style="font-size:13px;color:var(--mute)">slow <input type="range" id="speed" min="0" max="100" value="40" style="width:120px;vertical-align:middle"> fast</label>
-    </div>
-    <div class="sec"><h2>Scenarios</h2><div class="cards" id="scenarios"></div></div>
-    <div class="sec"><h2>Places</h2><div class="chips" id="chips"></div></div>
-    <div class="sec">
-      <h2>Meet the climbers</h2>
+  <div class="col left">
+    <section class="card" id="mapcard">
+      <div id="stage">
+        <canvas id="map"></canvas>
+        <div id="hover">hover the map</div>
+        <div id="zoom"><button id="zin" title="Zoom in">+</button><button id="zout" title="Zoom out">&minus;</button><button id="zfit" title="Fit" style="font-size:13px">fit</button></div>
+        <div id="cap"><button id="capx" title="Dismiss">&times;</button><b id="captitle"></b><div id="capbody"></div><div class="watch" id="capwatch"></div></div>
+        <div id="badge">Benny Hill mode</div>
+        <div id="toast"></div>
+        <div id="prog"><div id="progfill"></div></div>
+        <div id="loading"><div class="ld"><div class="spin"></div><div id="loadtxt">Loading terrain&hellip;</div></div></div>
+      </div>
+      <div class="bar" id="playbar">
+        <button class="btn primary" id="play">&#9654; Play</button>
+        <button class="btn" id="replay">&#8634; Replay</button>
+        <button class="btn" id="skip">Skip to end</button>
+        <button class="btn" id="rand">Random start</button>
+        <span style="flex:1"></span>
+        <label class="speed">slow <input type="range" id="speed" min="0" max="100" value="40"> fast</label>
+        <span class="speed" title="Space toggles play"><kbd>Space</kbd></span>
+      </div>
+    </section>
+
+    <section class="card sec" id="scencard">
+      <div class="sec-h"><h2>Guided scenarios</h2><p>Short stories that set the sliders for you and fly the map to the right spot.</p></div>
+      <div class="cards" id="scenarios"></div>
+      <div class="places"><h3>Or start from a place</h3><div class="chips" id="chips"></div></div>
+    </section>
+
+    <section class="card sec" id="climbers">
+      <div class="sec-h"><h2>Meet the climbers</h2></div>
       <p class="lede">Four climbers, one question: <i>which way is up, and how far should I step?</i> None of them can see the map. They only feel the slope under their feet, and they differ in what they do with that feeling.</p>
       <div class="opts">
       <article class="opt" style="--c:#ff5d6c">
@@ -147,85 +260,101 @@
         <p class="story">Feels the slope under its boots and steps uphill, a long stride when it is steep and a shuffle when it is nearly flat. No memory, no tricks.</p>
         <code>step = &eta; &times; slope</code>
         <dl><dt>Good at</dt><dd>Being simple and predictable. Few knobs to tune, and it settles calmly on whatever hilltop it reaches.</dd><dt>Trips up on</dt><dd>Flat ground (it crawls) and small bumps (it stops on the first one it finds).</dd></dl>
-        <button class="tryit" onclick="tryScenario('plains')">Try: Lost on the plains &rarr;</button>
       </article>
       <article class="opt" style="--c:#f5c542">
         <div class="top"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" fill="currentColor"/></svg><h3>Momentum</h3><span class="tag">the rolling ball</span></div>
         <p class="story">Keeps a running velocity, like a ball rolling uphill. Long steady slopes build up speed, and small bumps get rolled straight over.</p>
         <code>velocity = &beta; &times; velocity + slope</code>
         <dl><dt>Good at</dt><dd>Long slopes and shrugging off tiny bumps and noise that would trap SGD.</dd><dt>Trips up on</dt><dd>Overshooting. With a high step size and high momentum it can sail past the top and loop around it.</dd></dl>
-        <button class="tryit" onclick="tryScenario('wild')">Try: Momentum goes wild &rarr;</button>
       </article>
       <article class="opt" style="--c:#d48bff">
         <div class="top"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 15 14H1z" fill="currentColor"/></svg><h3>AdamW</h3><span class="tag">the careful accountant</span></div>
         <p class="story">Tracks how steep each direction has been lately and scales every axis on its own, so east-west and north-south both move at a sensible pace.</p>
         <code>step = &eta; &times; slope / typical slope, per axis</code>
         <dl><dt>Good at</dt><dd>Uneven terrain. It does not care whether a slope is gentle or brutal, which is why it is a workhorse for training LLMs.</dd><dt>Trips up on</dt><dd>Rotation. Its axes are the map&rsquo;s axes, so turning the map changes its path. Weight decay is off here, so this is plain Adam.</dd></dl>
-        <button class="tryit" onclick="tryScenario('adam')">Try: AdamW hates rotation &rarr;</button>
       </article>
       <article class="opt" style="--c:#3de0c0">
         <div class="top"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .8 15.2 8 8 15.2.8 8z" fill="currentColor"/></svg><h3>Muon</h3><span class="tag">the metronome</span></div>
         <p class="story">Takes only the direction of its momentum and throws away the size, so every stride is the same length. On real model weights it also evens out how hard each direction is pushed.</p>
         <code>step = &eta; &times; momentum / |momentum|</code>
         <dl><dt>Good at</dt><dd>Steady progress on flat ground, since a tiny slope still gets a full stride. It is a newer optimizer gaining ground in LLM training.</dd><dt>Trips up on</dt><dd>Settling. Fixed-length strides mean it keeps hopping around the summit unless the step size decays.</dd></dl>
-        <button class="tryit" onclick="tryScenario('muon')">Try: Muon never settles &rarr;</button>
       </article>
       </div>
-    </div>
-    <details>
-      <summary>How this works</summary>
-      <p><b>Setup.</b> The map is a grid of ground heights. Each climber sees only the slope under its feet and takes a step using one of the four update rules above. The loss is minus the elevation, so going downhill in loss means going uphill on the ground.</p>
-      <div class="callout">In machine learning terms: the hill is the loss landscape, the climber is the model&rsquo;s parameters, and the step size is the learning rate. Getting stuck on a small bump is getting stuck in a local minimum.</div>
-      <p><b>AdamW and rotation.</b> (Weight decay is set to zero here, so this is plain Adam under the AdamW name.) AdamW rescales each coordinate separately, so its path changes when you rotate the axes. SGD, Momentum and Muon do not care about rotation.</p>
-      <p><b>Muon on a map.</b> Muon orthogonalises the update matrix. Here the parameters are a 2-vector, which is a 1&times;2 matrix, so the orthogonalised step is just the momentum direction at unit length. That makes it a normalised-gradient method, which is why it sits awkwardly on a 2D map.</p>
-      <p><b>Terrain blur.</b> Blurring the map before climbing removes small bumps, so climbers see only the big hills. With &ldquo;sharpen over the run&rdquo; the blur fades out as they climb, so they first head for a big hill and then settle on the real top. This idea is called graduated optimization or scale-space annealing. Results are always judged against the real, unblurred terrain.</p>
-      <p><b>Arrival.</b> A climber counts as arrived when it ends within about 5 m of the hilltop you would reach by walking steadily uphill from where it stopped. A &ldquo;flat spot&rdquo; is a bump under 30&nbsp;cm of prominence, mostly smoothing and data noise.</p>
-      <p><b>Data.</b> Elevation is FABDEM v1.2 (a bare-earth version of Copernicus GLO-30 with buildings and forest removed by machine learning), on its 1&Prime; (~31&nbsp;m) grid and smoothed with a ~60&nbsp;m kernel. It is not survey data, so heights can be off by several metres and some small hills are flattened. Bukit Timah Hill reads 162&nbsp;m here against 163.6&nbsp;m surveyed, while Bukit Gombak reads about 55&nbsp;m against 133&nbsp;m. The tile ends at 104&deg;E, so Pulau Tekong and the far east of Changi are missing. Johor is masked out. Hilltop names are placed by hand and matched to the nearest real peak, so treat them as approximate.</p>
-    </details>
-  </section>
+    </section>
 
-  <aside class="stack">
-    <section class="card panel">
-      <h2>Results</h2>
-      <p id="startinfo" class="note" style="margin:0 0 6px">No start chosen yet.</p>
+    <details class="card how" id="how">
+      <summary>How this works, and what to trust</summary>
+      <div class="hbody">
+        <p><b>Setup.</b> The map is a grid of ground heights. Each climber sees only the slope under its feet and takes a step using one of the four update rules above. The loss is minus the elevation, so going downhill in loss means going uphill on the ground.</p>
+  <div class="callout">In machine learning terms: the hill is the loss landscape, the climber is the model&rsquo;s parameters, and the step size is the learning rate. Getting stuck on a small bump is getting stuck in a local minimum.</div>
+  <p><b>AdamW and rotation.</b> (Weight decay is set to zero here, so this is plain Adam under the AdamW name.) AdamW rescales each coordinate separately, so its path changes when you rotate the axes. SGD, Momentum and Muon do not care about rotation.</p>
+  <p><b>Muon on a map.</b> Muon orthogonalises the update matrix. Here the parameters are a 2-vector, which is a 1&times;2 matrix, so the orthogonalised step is just the momentum direction at unit length. That makes it a normalised-gradient method, which is why it sits awkwardly on a 2D map.</p>
+  <p><b>Terrain blur.</b> Blurring the map before climbing removes small bumps, so climbers see only the big hills. With &ldquo;sharpen over the run&rdquo; the blur fades out as they climb, so they first head for a big hill and then settle on the real top. This idea is called graduated optimization or scale-space annealing. Results are always judged against the real, unblurred terrain.</p>
+  <p><b>Arrival.</b> A climber counts as arrived when it ends within about 5 m of the hilltop you would reach by walking steadily uphill from where it stopped. A &ldquo;flat spot&rdquo; is a bump under 30&nbsp;cm of prominence, mostly smoothing and data noise.</p>
+  <p id="datanote"></p>
+      </div>
+    </details>
+  </div>
+
+  <div class="col right">
+    <section class="card panel" id="results">
+      <div class="panel-h"><h2>Results</h2></div>
+      <p id="startinfo" class="note" style="margin:0 0 8px">No start chosen yet.</p>
       <p id="summary">Pick a start to see where each optimizer ends up.</p>
       <table>
         <thead><tr><th></th><th>Status</th><th>Step</th><th>Height</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
-      <p class="note" style="margin-top:10px">Height over steps</p>
+      <p class="note" style="margin-top:14px">Height over steps</p>
       <canvas id="chart"></canvas>
     </section>
 
-    <section class="card panel">
-      <h2>Settings</h2>
-      <div class="row"><span>Learning rate &eta;</span><input type="range" id="lr" min="0" max="100" value="52"><output id="lrv"></output></div>
-      <div class="row"><span>Momentum &beta;</span><input type="range" id="beta" min="0" max="0.99" step="0.01" value="0.9"><output id="betav"></output></div>
-      <div class="row"><span>Gradient noise &sigma;</span><input type="range" id="sigma" min="0" max="0.05" step="0.001" value="0"><output id="sigmav"></output></div>
-      <div class="row"><span>Rotate axes</span><input type="range" id="rot" min="0" max="90" step="1" value="0"><output id="rotv"></output></div>
-      <div class="row"><span>Steps</span><input type="range" id="steps" min="500" max="10000" step="250" value="4000"><output id="stepsv"></output></div>
-      <label class="chk"><input type="checkbox" id="cos"> Cosine learning-rate decay</label>
-      <p class="note">&eta; is metres of travel per unit of slope for SGD and Momentum. AdamW and Muon move about &eta;&times;0.02&nbsp;m per step.</p>
+    <section class="card panel" id="settings">
+      <div class="panel-h"><h2>Settings</h2><button class="btn sm ghost" id="resetp" title="Back to the defaults">Reset</button></div>
 
-      <div class="sub">
-        <h3>Terrain blur</h3>
-        <div class="row"><span>Blur</span><input type="range" id="blur" min="0" max="4" step="0.1" value="0"><output id="blurv"></output></div>
-        <label class="chk"><input type="checkbox" id="anneal" checked> Sharpen over the run</label>
-      </div>
-
-      <div class="sub">
-        <h3>Benny Hill mode</h3>
-        <label class="chk"><input type="checkbox" id="benny"> Chase effect when a climber goes wild</label>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <button class="btn" id="audiobtn">Replace audio&hellip;</button>
-          <input type="file" id="audiofile" accept="audio/*" hidden>
-          <span class="fname" id="audioname">no audio loaded</span>
+      <details class="grp" id="g-climb" open>
+        <summary>Climb <small>step size and speed</small></summary>
+        <div class="gbody">
+          <div class="row"><span>Learning rate &eta;</span><input type="range" id="lr" min="0" max="100" value="52"><output id="lrv"></output></div>
+          <div class="row"><span>Momentum &beta;</span><input type="range" id="beta" min="0" max="0.99" step="0.01" value="0.9"><output id="betav"></output></div>
+          <div class="row"><span>Steps</span><input type="range" id="steps" min="500" max="10000" step="250" value="4000"><output id="stepsv"></output></div>
+          <p class="note">&eta; is metres of travel per unit of slope for SGD and Momentum. AdamW and Muon move about &eta;&times;0.02&nbsp;m per step.</p>
         </div>
-        <p class="note">Off by default. When on, playback speeds up and the chase clip plays while any climber is racing around. You can swap in another clip; it stays in your browser.</p>
-      </div>
+      </details>
+
+      <details class="grp" id="g-chaos" open>
+        <summary>Chaos <small>make the walk messier or calmer</small></summary>
+        <div class="gbody">
+          <div class="row"><span>Gradient noise &sigma;</span><input type="range" id="sigma" min="0" max="0.05" step="0.001" value="0"><output id="sigmav"></output></div>
+          <div class="row"><span>Rotate axes</span><input type="range" id="rot" min="0" max="90" step="1" value="0"><output id="rotv"></output></div>
+          <label class="chk"><input type="checkbox" id="cos"> Cosine learning-rate decay</label>
+        </div>
+      </details>
+
+      <details class="grp" id="g-blur">
+        <summary>Terrain blur <small>hide the small bumps</small></summary>
+        <div class="gbody">
+          <div class="row"><span>Blur</span><input type="range" id="blur" min="0" max="4" step="0.1" value="0"><output id="blurv"></output></div>
+          <label class="chk"><input type="checkbox" id="anneal" checked> Sharpen over the run</label>
+        </div>
+      </details>
+
+      <details class="grp" id="g-fun">
+        <summary>Benny Hill mode <small>chase music</small></summary>
+        <div class="gbody">
+          <label class="chk"><input type="checkbox" id="benny"> Chase effect when a climber goes wild</label>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <button class="btn sm" id="audiobtn">Replace audio&hellip;</button>
+            <input type="file" id="audiofile" accept="audio/*" hidden>
+            <span class="fname" id="audioname">no audio loaded</span>
+          </div>
+          <p class="note">Off by default. When on, playback speeds up and the chase clip plays while any climber is racing around. You can swap in another clip; it stays in your browser.</p>
+        </div>
+      </details>
     </section>
-  </aside>
+  </div>
 </main>
+
 <section class="about">
   <div class="box">
     <div>
@@ -237,19 +366,36 @@
       <p>Hi, I&rsquo;m Arka. I post small experiments like this one over at <a href="https://x.com/fewshotray" target="_blank" rel="noopener noreferrer">@fewshotray on X</a>.</p>
     </div>
     <div class="hire">
-      <h2>We&rsquo;re hiring at HTX</h2>
+      <h2><span class="phx" role="img" aria-label="Phoenix"></span>We&rsquo;re hiring at HTX</h2>
       <p class="big">We work on making models better for Singapore, and we get to decide fun things like which optimizer works best on our brand new GB300s.</p>
       <p>If you would like a job where the hills are real and the loss curves are too, get in touch.</p>
       <a class="cta" href="https://www.linkedin.com/in/arka-ray" target="_blank" rel="noopener noreferrer">Reach me on LinkedIn &rarr;</a>
     </div>
   </div>
 </section>
-<footer>Elevation: FABDEM v1.2 (University of Bristol, non-commercial government licence). Hilltop names are approximate.</footer>
+<footer><span class="phx" role="img" aria-label="Phoenix"></span>Elevation: FABDEM v1.2 (University of Bristol, non-commercial government licence). Hilltop names are approximate.</footer>
+
+<div id="tour" hidden>
+  <div id="tour-hole"></div>
+  <div id="tour-pop" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+    <span class="phx lg" id="tour-phx" hidden role="img" aria-label="Phoenix"></span>
+    <div id="tour-count"></div>
+    <h3 id="tour-title"></h3>
+    <p id="tour-body"></p>
+    <div class="tour-nav">
+      <button class="linkbtn" id="tour-skip">Skip tour</button>
+      <span class="tour-dots" id="tour-dots"></span>
+      <button class="btn sm" id="tour-back">Back</button>
+      <button class="btn primary sm" id="tour-next">Next</button>
+    </div>
+  </div>
+</div>
 
 <script>
 "use strict";
-const TERRAIN = __TERRAIN__;
-const CELL = 30.8;                 // metres per grid cell (1 arc-second)
+const REGIONS = __REGIONS__;       // per-city config: labels, places, scenarios, colours
+const EMBED = __EMBED__;           // base64 gzip data for embedded cities; the others are fetched on demand
+let CELL = 30.8;                   // metres per grid cell, set per region
 const ADAM_SCALE = 0.02;
 const TOL = 5;                     // arrival radius in metres
 const BLUR_SIG = [0,3,6,12,24];    // extra gaussian sigma in cells for each blur level
@@ -259,12 +405,8 @@ const OPTS = [
   {id:'adam', name:'AdamW',     color:'#d48bff', shape:'triangle',tip:'Scales each axis separately, so rotating the map changes its path. Weight decay is 0 here, so it behaves exactly like Adam.'},
   {id:'muon', name:'Muon',     color:'#3de0c0', shape:'diamond', tip:'Takes fixed-length steps in the momentum direction.'}
 ];
-const PLACES = [
-  ['Marina Bay',1.2834,103.8607],['Orchard',1.3048,103.8318],['Jurong East',1.3331,103.7436],
-  ['Tampines',1.3526,103.9453],['Woodlands',1.4370,103.7865],['NUS Kent Ridge',1.2966,103.7764],
-  ['Changi Airport',1.3554,103.9863],['Pulau Ubin',1.4045,103.9610],['Sentosa',1.2490,103.8430],['Punggol',1.4043,103.9021]
-];
-const SCENARIOS = __SCENARIOS__;
+let PHX_IMG=null, PHX_OK=false;
+let PLACES = [], SCENARIOS = [], PINS = [];   // set per region
 const AUDIO = __AUDIO__;
 const AUDIO_URL = 'assets/chase.mp3';   // used when no clip is embedded: drop your file at this path next to index.html
 
@@ -294,12 +436,28 @@ function gradients(h){
   }
   return [gx,gy];
 }
-async function loadTerrain(){
-  const d = TERRAIN;
-  const q = new Uint16Array(await gunzip(b64bytes(d.dem)));
-  const pk = new Uint16Array(await gunzip(b64bytes(d.peaks)));
-  META=d.meta; W=META.W; H=META.H;
-  const t = {q, peaks:pk}, n=W*H;
+const REGION_BUF = {};            // promise of the decompressed bytes per city (hovering a tab prefetches)
+function regionBytes(r){
+  if(REGION_BUF[r.id]) return REGION_BUF[r.id];
+  const p=(async()=>{
+    let bytes;
+    if(EMBED[r.id]) bytes=b64bytes(EMBED[r.id]);
+    else{
+      const res=await fetch(r.file); if(!res.ok) throw new Error('could not fetch '+r.file+' (HTTP '+res.status+')');
+      bytes=new Uint8Array(await res.arrayBuffer());
+    }
+    return (bytes[0]===0x1f&&bytes[1]===0x8b) ? await gunzip(bytes) : bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);
+  })();
+  REGION_BUF[r.id]=p; p.catch(()=>{ delete REGION_BUF[r.id]; }); return p;
+}
+let LOOK={ramp:[0.5,12,40,80,125,180], z:3.4, zb:5.0};
+async function loadTerrain(r){
+  const buf=await regionBytes(r), dv=new DataView(buf), ml=dv.getUint32(0,true);
+  const meta=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,ml))), n=meta.W*meta.H, o=4+ml;
+  const q=new Uint16Array(buf.slice(o,o+2*n)), pk=new Uint16Array(buf.slice(o+2*n));
+  META=meta; W=meta.W; H=meta.H; CELL=meta.cell_m||30.8;
+  LOOK={ramp:r.ramp||LOOK.ramp, z:(r.shade||[3.4,5])[0], zb:(r.shade||[3.4,5])[1]};
+  const t={q, peaks:pk, meta, W, H, CELL, look:LOOK};
   t.h=new Float32Array(n); for(let i=0;i<n;i++) t.h[i]=q[i]/META.scale;
   [t.gx,t.gy]=gradients(t.h);
   t.peakAt=new Map(); t.nameAt=new Map();
@@ -339,23 +497,24 @@ function ensureLevels(){
   T.lvReady=true;
 }
 
-/* ---------- hillshade (dark Singapore palette) ---------- */
-const RAMP = [[0.5,[20,52,48]],[12,[28,70,60]],[40,[44,92,66]],[80,[96,112,68]],[125,[170,132,80]],[180,[240,216,172]]];
+/* ---------- hillshade (dark palette) ---------- */
+const RAMP_COL = [[20,52,48],[28,70,60],[44,92,66],[96,112,68],[170,132,80],[240,216,172]];
 function ramp(m){
-  if(m<=RAMP[0][0]) return RAMP[0][1];
-  for(let i=1;i<RAMP.length;i++){
-    if(m<=RAMP[i][0]){
-      const [a,ca]=RAMP[i-1],[b,cb]=RAMP[i],f=(m-a)/(b-a);
+  const R=LOOK.ramp;
+  if(m<=R[0]) return RAMP_COL[0];
+  for(let i=1;i<R.length;i++){
+    if(m<=R[i]){
+      const a=R[i-1], b=R[i], f=(m-a)/(b-a), ca=RAMP_COL[i-1], cb=RAMP_COL[i];
       return [ca[0]+(cb[0]-ca[0])*f, ca[1]+(cb[1]-ca[1])*f, ca[2]+(cb[2]-ca[2])*f];
     }
   }
-  return RAMP[RAMP.length-1][1];
+  return RAMP_COL[RAMP_COL.length-1];
 }
 function renderHillshade(t,h,gx,gy){
   const c=document.createElement('canvas'); c.width=W; c.height=H;
   const ctx=c.getContext('2d'); const img=ctx.createImageData(W,H); const d=img.data;
   const blurred = h!==t.h;
-  const Z=blurred?5.0:3.4, az=315*Math.PI/180, alt=40*Math.PI/180;
+  const Z=blurred?LOOK.zb:LOOK.z, az=315*Math.PI/180, alt=40*Math.PI/180;
   const lx=Math.sin(az)*Math.cos(alt), ly=Math.cos(az)*Math.cos(alt), lz=Math.sin(alt);
   for(let i=0;i<W*H;i++){
     let r,g,b;
@@ -456,7 +615,7 @@ function walkUp(idx){
   }
   return idx;
 }
-function cellToLL(xc,yc){ return [META.lat_n-(yc+0.5)/3600, META.lon_w+(xc+0.5)/3600]; }
+function cellToLL(xc,yc){ return [META.lat_n-(yc+0.5)*META.dlat, META.lon_w+(xc+0.5)*META.dlon]; }
 function fmtLL(la,lo){ return la.toFixed(4)+'°N, '+lo.toFixed(4)+'°E'; }
 // walk uphill on the real (unblurred) slope field until it stops: the summit this spot drains to
 function ascend(X,Y){
@@ -539,7 +698,7 @@ function draw(){
   if(!T) return;
   const w=cv.width/dpr, h=cv.height/dpr;
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.fillStyle='#0d2234'; ctx.fillRect(0,0,w,h);
+  ctx.fillStyle='#091119'; ctx.fillRect(0,0,w,h);
   ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
   const lv=currentLevel(), li=Math.min(BLUR_SIG.length-2,lv|0), lf=lv-li;
   ctx.drawImage(T.lv[li].canvas,view.ox,view.oy,W*view.k,H*view.k);
@@ -559,6 +718,19 @@ function draw(){
     ctx.fillStyle='#f5c542'; ctx.strokeStyle='#0a0e13'; ctx.lineWidth=1.3; ctx.beginPath();
     for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, r=i%2?4.5:10; ctx.lineTo(sx+Math.cos(a)*r, sy+Math.sin(a)*r); }
     ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  /* pins: icon markers from regions/<id>.json "pins": [[name, lat, lon], ...] */
+  if(PINS.length){
+    if(!PHX_IMG){ PHX_IMG=new Image(); PHX_IMG.onload=()=>{ PHX_OK=true; draw(); }; PHX_IMG.src=getComputedStyle(document.documentElement).getPropertyValue('--phx').trim().replace(/^url\(["']?|["']?\)$/g,''); }
+    for(const [nm,la,lo] of PINS){
+      const [cx,cy]=llToCell(la,lo), [sx,sy]=toScreen(cx+0.5,cy+0.5);
+      if(sx<-40||sy<-40||sx>w+40||sy>h+40) continue;
+      const S=30;
+      ctx.fillStyle='rgba(8,12,17,.85)'; ctx.beginPath(); ctx.arc(sx,sy,S/2+2,0,6.3); ctx.fill();
+      if(PHX_OK) ctx.drawImage(PHX_IMG,sx-S/2,sy-S/2,S,S);
+      ctx.font='600 12px system-ui,sans-serif'; ctx.textBaseline='middle'; ctx.lineWidth=3; ctx.strokeStyle='rgba(8,12,17,.9)';
+      ctx.strokeText(nm,sx+S/2+6,sy); ctx.fillStyle='#ffb347'; ctx.fillText(nm,sx+S/2+6,sy);
+    }
+  }
   if(state.start){
     const [sx,sy]=toScreen(state.start.x,state.start.y);
     if(state.p.rot>0){
@@ -612,6 +784,7 @@ function chartDraw(){
 
 /* ---------- UI updates ---------- */
 function updateResults(){
+  const pf=$('progfill'); if(pf) pf.style.transform='scaleX('+(state.tmax?state.t/state.tmax:0)+')';
   const done=state.t>=state.tmax, rows=$('rows'); rows.innerHTML=''; let reached=0;
   state.climbers.forEach((c,i)=>{
     const r=c.result, tr=document.createElement('tr'); let status, step=state.t;
@@ -655,7 +828,7 @@ function snapLand(xc,yc,R=40){
   }
   return null;
 }
-function llToCell(la,lo){ return [(lo-META.lon_w)*3600-0.5,(META.lat_n-la)*3600-0.5]; }
+function llToCell(la,lo){ return [(lo-META.lon_w)/META.dlon-0.5,(META.lat_n-la)/META.dlat-0.5]; }
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast.id); toast.id=setTimeout(()=>t.classList.remove('on'),2800); }
 function goLL(la,lo,label){
   const [xc,yc]=llToCell(la,lo), s=snapLand(xc,yc,40);
@@ -768,12 +941,11 @@ for(const id of ['lr','beta','sigma','rot','steps','cos','blur','anneal']) $(id)
 readParams();
 
 /* places and scenarios */
-for(const [nm,la,lo] of PLACES){ const b=document.createElement('button'); b.className='chip'; b.textContent=nm; b.onclick=()=>{ state.scenario=null; markScenario(); goLL(la,lo,nm); }; $('chips').appendChild(b); }
-function setSlider(id,v){ const el=$(id); if(el.type==='checkbox') el.checked=!!v; else el.value=v; }
-function tryScenario(id){
-  const b=document.querySelector('.sc[data-id="'+id+'"]');
-  if(b){ b.click(); stage.scrollIntoView({behavior:'smooth',block:'center'}); }
+function buildPlaces(){
+  const box=$('chips'); box.innerHTML='';
+  for(const [nm,la,lo] of PLACES){ const b=document.createElement('button'); b.className='chip'; b.textContent=nm; b.onclick=()=>{ state.scenario=null; markScenario(); goLL(la,lo,nm); }; box.appendChild(b); }
 }
+function setSlider(id,v){ const el=$(id); if(el.type==='checkbox') el.checked=!!v; else el.value=v; }
 function markScenario(){
   document.querySelectorAll('.sc').forEach(b=>b.classList.toggle('on',b.dataset.id===state.scenario));
   if(!state.scenario) $('cap').style.display='none';
@@ -783,6 +955,7 @@ async function applyScenario(s){
   setSlider('lr',sliderFromLr(d.lr)); setSlider('beta',d.beta); setSlider('sigma',d.sigma); setSlider('rot',d.rot);
   setSlider('cos',d.cos); setSlider('steps',d.steps); setSlider('blur',d.blur); setSlider('anneal',d.anneal);
   readParams();
+  if(d.blur>0) $('g-blur').open=true; if(d.sigma>0||d.rot>0||d.cos) $('g-chaos').open=true;
   state.show=OPTS.map(o=>!s.show||s.show.includes(o.id));
   if(state.p.blur>0 && !T.lvReady){ toast('Preparing blurred terrain…'); await new Promise(r=>setTimeout(r,40)); ensureLevels(); }
   state.scenario=s.id; markScenario();
@@ -790,13 +963,17 @@ async function applyScenario(s){
   const [xc,yc]=s.cell?s.cell:llToCell(s.start[0],s.start[1]);
   if(setStart(Math.round(xc),Math.round(yc))){
     focusStart();
-    if(s.focus){ const r=stage.getBoundingClientRect(); view.k=s.focus.k; view.ox=r.width/2-(s.focus.cell[0]+0.5)*view.k; view.oy=r.height/2-(s.focus.cell[1]+0.5)*view.k; dirty=true; }
+    if(s.focus&&s.focus.fit) fitView();
+    else if(s.focus){ const r=stage.getBoundingClientRect(); view.k=s.focus.k; view.ox=r.width/2-(s.focus.cell[0]+0.5)*view.k; view.oy=r.height/2-(s.focus.cell[1]+0.5)*view.k; dirty=true; }
   }
 }
-for(const s of SCENARIOS){
-  const b=document.createElement('button'); b.className='sc'; b.dataset.id=s.id;
-  b.innerHTML='<b></b><span></span>'; b.firstChild.textContent=s.title; b.lastChild.textContent=s.short;
-  b.onclick=()=>applyScenario(s); $('scenarios').appendChild(b);
+function buildScenarios(){
+  const box=$('scenarios'); box.innerHTML='';
+  SCENARIOS.forEach((s,i)=>{
+    const b=document.createElement('button'); b.className='sc'; b.dataset.id=s.id;
+    b.innerHTML='<i></i><b></b><span></span>'; b.children[0].textContent=String(i+1).padStart(2,'0'); b.children[1].textContent=s.title; b.children[2].textContent=s.short;
+    b.onclick=()=>applyScenario(s); box.appendChild(b);
+  });
 }
 $('capx').onclick=e=>{ e.stopPropagation(); $('cap').style.display='none'; };
 
@@ -818,22 +995,140 @@ $('audiofile').addEventListener('change',e=>{
   attachAudio(benny.url,f.name); toast('Loaded. It plays while a climber goes wild.');
 });
 
-(async function init(){
+/* ---------- cities: tabs, lazy loading, switching ---------- */
+const cacheT={}; let curRegion=null, switching=false;
+function showLoading(msg,err){ const l=$('loading'); l.style.display='grid'; l.classList.toggle('err',!!err); $('loadtxt').textContent=msg; }
+function hideLoading(){ $('loading').style.display='none'; }
+function setActiveTab(id,busy){
+  document.querySelectorAll('.tab').forEach(b=>{ const on=b.dataset.id===id; b.setAttribute('aria-selected',on?'true':'false'); b.classList.toggle('busy',on&&!!busy); });
+}
+function buildTabs(){
+  const box=$('tabs'); box.innerHTML='';
+  if(REGIONS.length<2){ box.style.display='none'; return; }
+  for(const r of REGIONS){
+    const b=document.createElement('button'); b.className='tab'; b.dataset.id=r.id; b.textContent=r.label; b.setAttribute('role','tab'); b.setAttribute('aria-selected','false');
+    b.onclick=()=>switchRegion(r.id);
+    b.addEventListener('pointerenter',()=>{ if(!cacheT[r.id]) regionBytes(r).catch(()=>{}); });
+    box.appendChild(b);
+  }
+}
+function paintRegion(r){
+  $('rname').textContent=r.label; $('intro').textContent=r.intro||''; $('datanote').innerHTML='<b>Data.</b> '+(r.dataNote||'');
+  document.title=r.label+' Hill Climbers';
+  document.documentElement.style.setProperty('--mark',r.mark||'linear-gradient(#ef3340 0 50%,#fff 50% 100%)');
+}
+function resetParams(){
+  const d={lr:200,beta:0.9,sigma:0,rot:0,cos:false,steps:4000,blur:0,anneal:true};
+  setSlider('lr',sliderFromLr(d.lr)); for(const k of ['beta','sigma','rot','cos','steps','blur','anneal']) setSlider(k,d[k]);
+  state.scenario=null; markScenario(); readParams(); state.show=OPTS.map(()=>true); recompute(); dirty=true;
+}
+async function switchRegion(id){
+  const r=REGIONS.find(x=>x.id===id)||REGIONS[0];
+  if(switching) return; switching=true;
+  setActiveTab(r.id,!cacheT[r.id]);
   try{
-    T=await loadTerrain(); resize(); fitView();
+    pause(); resetAudio(); state.start=null; state.climbers=[]; state.t=0; state.scenario=null; markScenario(); $('cap').style.display='none';
+    if(!cacheT[r.id]){ showLoading('Loading '+r.label+'…'); T=null; dirty=true; await new Promise(res=>setTimeout(res,30)); cacheT[r.id]=await loadTerrain(r); }
+    T=cacheT[r.id]; META=T.meta; W=T.W; H=T.H; CELL=T.CELL; LOOK=T.look; curRegion=r;
+    PLACES=r.places||[]; SCENARIOS=r.scenarios||[]; PINS=r.pins||[];
+    paintRegion(r); buildPlaces(); buildScenarios(); $('scencard').querySelector('.sec-h p').textContent=SCENARIOS.length?('Short stories that set the sliders for you and fly the map to the right spot. '+SCENARIOS.length+' for '+r.label+'.'):'No scenarios here yet. Tap the map to start.';
+    $('rows').innerHTML=''; $('startinfo').textContent='No start chosen yet.'; $('summary').textContent='Pick a start to see where each optimizer ends up.'; $('progfill').style.transform='scaleX(0)'; chartDraw();
+    resize(); fitView(); hideLoading(); setActiveTab(r.id,false);
+    try{ history.replaceState(null,'','#'+r.id); }catch(e){}
+    if(SCENARIOS[0]) await applyScenario(SCENARIOS[0]);
+    window.__ready=true;
+  }catch(err){
+    console.error(err); window.__error=String(err);
+    showLoading('Could not load '+r.label+'. '+err+(location.protocol==='file:'?' You opened the page straight from disk, so only the built-in city works. Run "python3 -m http.server" in this folder and open http://localhost:8000 instead.':''),true);
+    setActiveTab(r.id,false);
+  }finally{ switching=false; }
+}
+window.addEventListener('hashchange',()=>{ const id=(location.hash||'').slice(1); if(id && curRegion && id!==curRegion.id && REGIONS.some(r=>r.id===id)) switchRegion(id); });
+$('resetp').onclick=resetParams;
+
+/* ---------- guided tour ---------- */
+const TOUR_ALL=[
+  {t:'Welcome to Hill Climbers', b:'Four optimizers are dropped onto a real city and told to find the highest ground. Each one can only feel the slope under its feet. This 30-second tour shows you around.', el:null, next:'Start the tour'},
+  {t:'Pick a city', b:'Each city is its own terrain. The first is built into the page; the others download the first time you open them, usually in under a second.', el:'#tabs', multi:true},
+  {t:'Drop a start', b:'Click or tap any land to start a climb. Scroll or pinch to zoom and drag to pan. The coloured shapes are the climbers, and the gold star is the highest point.', el:'#stage'},
+  {t:'Control playback', b:'Play, replay, skip to the end, or try a random start. The slider sets the speed, and Space toggles play.', el:'#playbar'},
+  {t:'Start with a story', b:'Guided scenarios set the sliders for you and fly the map to the right spot, such as momentum going wild or blur finding the big hill. They are the quickest way in.', el:'#scencard'},
+  {t:'Read the results', b:'See where each climber ended up and whether it reached the true summit. The chart shows height over time.', el:'#results'},
+  {t:'Change anything', b:'Learning rate, momentum, noise, axis rotation and terrain blur are all live. Move a slider and the whole run recomputes.', el:'#settings'},
+  {t:'Meet the climbers', b:'Scroll down for a plain-English guide to what each optimizer does and where it shines or struggles.', el:'#climbers'},
+  {t:'That is it', b:'Replay this tour any time from this button.', el:'#tourbtn', next:'Done'}
+];
+let TOUR=[], tourI=-1;
+function tourSeen(){ try{ return localStorage.getItem('shc_tour_v1')==='1'; }catch(e){ return false; } }
+function tourMark(){ try{ localStorage.setItem('shc_tour_v1','1'); }catch(e){} }
+function tourStart(){
+  TOUR=TOUR_ALL.filter(s=>!s.multi||REGIONS.length>1); tourI=0;
+  $('tour').hidden=false; document.documentElement.classList.add('touring');
+  $('tour-dots').innerHTML=TOUR.map(()=>'<i></i>').join('');
+  tourShow();
+}
+function tourEnd(){
+  tourMark(); tourI=-1; $('tour').hidden=true; document.documentElement.classList.remove('touring'); $('tourbtn').focus({preventScroll:true});
+}
+function tourShow(){
+  const s=TOUR[tourI], el=s.el?document.querySelector(s.el):null;
+  $('tour-phx').hidden=tourI!==0;
+  $('tour-count').textContent=(tourI+1)+' of '+TOUR.length; $('tour-title').textContent=s.t; $('tour-body').textContent=s.b;
+  $('tour-back').style.visibility=tourI?'visible':'hidden'; $('tour-next').textContent=s.next||(tourI===TOUR.length-1?'Done':'Next');
+  [...$('tour-dots').children].forEach((d,i)=>d.classList.toggle('on',i===tourI));
+  if(el) el.scrollIntoView({block:innerWidth<700?'start':'center',behavior:'auto'});
+  requestAnimationFrame(()=>{ tourPlace(); $('tour-next').focus({preventScroll:true}); });
+}
+function tourPlace(){
+  if(tourI<0) return;
+  const s=TOUR[tourI], el=s.el?document.querySelector(s.el):null, hole=$('tour-hole'), pop=$('tour-pop'), vw=innerWidth, vh=innerHeight, M=12;
+  let r=null;
+  if(el){ const b=el.getBoundingClientRect(), pad=8, x0=Math.max(4,b.left-pad), y0=Math.max(4,b.top-pad), x1=Math.min(vw-4,b.right+pad), y1=Math.min(vh-4,b.bottom+pad); r={x:x0,y:y0,w:Math.max(0,x1-x0),h:Math.max(0,y1-y0)}; }
+  if(r){ hole.style.left=r.x+'px'; hole.style.top=r.y+'px'; hole.style.width=r.w+'px'; hole.style.height=r.h+'px'; }
+  else{ hole.style.left=vw/2+'px'; hole.style.top=vh/2+'px'; hole.style.width='0px'; hole.style.height='0px'; }
+  if(vw<700){ pop.style.left=pop.style.right=M+'px'; pop.style.bottom=M+'px'; pop.style.top='auto'; pop.style.width='auto'; return; }
+  pop.style.right='auto'; pop.style.bottom='auto'; pop.style.width='';
+  const pw=pop.offsetWidth, ph=pop.offsetHeight; let x,y;
+  if(!r){ x=(vw-pw)/2; y=(vh-ph)/2; }
+  else{
+    const cx=clamp(r.x,M,vw-pw-M);
+    if(r.y+r.h+14+ph<=vh-M){ x=cx; y=r.y+r.h+14; }
+    else if(r.y-14-ph>=M){ x=cx; y=r.y-14-ph; }
+    else if(r.x+r.w+14+pw<=vw-M){ x=r.x+r.w+14; y=clamp(r.y,M,vh-ph-M); }
+    else if(r.x-14-pw>=M){ x=r.x-14-pw; y=clamp(r.y,M,vh-ph-M); }
+    else{ x=clamp(r.x+r.w/2-pw/2,M,vw-pw-M); y=vh-ph-M; }
+  }
+  pop.style.left=x+'px'; pop.style.top=y+'px';
+}
+$('tourbtn').onclick=tourStart;
+$('tour-skip').onclick=tourEnd;
+$('tour-next').onclick=()=>{ if(tourI>=TOUR.length-1) tourEnd(); else{ tourI++; tourShow(); } };
+$('tour-back').onclick=()=>{ if(tourI>0){ tourI--; tourShow(); } };
+window.addEventListener('resize',tourPlace); window.addEventListener('scroll',tourPlace,true);
+window.addEventListener('keydown',e=>{
+  if(tourI<0) return;
+  if(e.key==='Escape'){ e.preventDefault(); tourEnd(); }
+  else if(e.key==='ArrowRight'){ e.preventDefault(); $('tour-next').click(); }
+  else if(e.key==='ArrowLeft'){ e.preventDefault(); $('tour-back').click(); }
+  else if(e.code==='Space'){ e.stopPropagation(); }
+},true);
+
+(async function init(){
+  frame();
+  buildTabs();
+  try{
     if(AUDIO){ benny.url=URL.createObjectURL(new Blob([b64bytes(AUDIO.b64)],{type:AUDIO.mime})); attachAudio(benny.url,AUDIO.name+' (preloaded)'); }
     else{                                              // no embedded clip: use assets/chase.mp3 next to this page, if it exists
       const probe=new Audio(); probe.preload='metadata';
       probe.addEventListener('loadedmetadata',()=>{ if(!benny.audio) attachAudio(AUDIO_URL,'chase.mp3 (from assets)'); },{once:true});
       probe.src=AUDIO_URL;
     }
-    $('loading').style.display='none';
-    window.__ready=true;
-    const first=SCENARIOS[0]; if(first) await applyScenario(first); else goLL(1.3476,103.7740,'Bukit Timah');
-  }catch(err){ $('loading').textContent='Could not load the terrain: '+err; console.error(err); window.__error=String(err); }
-  frame();
+  }catch(e){ console.warn(e); }
+  const hid=(location.hash||'').slice(1), first=REGIONS.find(r=>r.id===hid)||REGIONS[0];
+  await switchRegion(first.id);
+  if(T && !tourSeen() && !/[?&]tour=0\b/.test(location.search)) setTimeout(tourStart,900);
 })();
-window.__dbg={state, view, get T(){return T}, get META(){return META}, classify, walkUp, simulate, recompute, setStart, applyScenario, benny, SCENARIOS, ensureLevels};
+window.__dbg={state, view, get T(){return T}, get META(){return META}, get CELL(){return CELL}, classify, walkUp, simulate, recompute, setStart, applyScenario, benny, get SCENARIOS(){return SCENARIOS}, REGIONS, switchRegion, ensureLevels, tourStart, tourEnd, resetParams, llToCell, cellToLL, goLL};
 </script>
 </body>
 </html>

@@ -1,0 +1,187 @@
+{
+ "id": "barcelona",
+ "bbox": [
+  2.0,
+  41.25,
+  2.4,
+  41.52
+ ],
+ "cell_m": 60,
+ "sigma_m": 60,
+ "sea": true,
+ "names": [
+  [
+   "Tibidabo",
+   41.4226,
+   2.1189
+  ],
+  [
+   "Turó de la Rovira",
+   41.4187,
+   2.1614
+  ],
+  [
+   "Turó del Putxet",
+   41.4106,
+   2.1431
+  ],
+  [
+   "Montjuïc",
+   41.3633,
+   2.1656
+  ],
+  [
+   "Serralada de Marina",
+   41.517,
+   2.3243
+  ]
+ ],
+ "name_radius_m": 450,
+ "label": "Barcelona",
+ "embed": false,
+ "file": "data/barcelona.bin",
+ "mark": "repeating-linear-gradient(#fcdd09 0 20%,#da121a 20% 40%)",
+ "intro": "Four optimizers, one coastline. Loss is negative elevation, so every hilltop is a local minimum and Tibidabo, on the Collserola ridge, is the global one. Tap the map to drop a start, or try a scenario below.",
+ "dataNote": "Elevation is FABDEM v1.2 (a bare-earth version of Copernicus GLO-30), resampled to a 60&nbsp;m grid and smoothed with a ~60&nbsp;m kernel to keep the download small, so it has about half the detail of the Singapore view. It is not survey data: Tibidabo reads 497&nbsp;m here against 512&nbsp;m surveyed. The map is cropped to 2.00&ndash;2.40&deg;E and 41.25&ndash;41.52&deg;N, so the western suburbs and higher ground further north are outside it, which makes Tibidabo the summit of this map and not of Catalonia. The sea is the flat dark blue. Hilltop names are placed by hand and matched to the nearest real peak, so treat them as approximate.",
+ "ramp": [
+  0.5,
+  30,
+  100,
+  200,
+  350,
+  500
+ ],
+ "shade": [
+  2.4,
+  3.6
+ ],
+ "places": [
+  [
+   "Plaça Catalunya",
+   41.387,
+   2.17
+  ],
+  [
+   "Sagrada Família",
+   41.4036,
+   2.1744
+  ],
+  [
+   "Camp Nou",
+   41.3809,
+   2.1228
+  ],
+  [
+   "Park Güell",
+   41.4145,
+   2.1527
+  ],
+  [
+   "Port Olímpic",
+   41.3897,
+   2.1965
+  ],
+  [
+   "Montjuïc",
+   41.364,
+   2.165
+  ],
+  [
+   "Tibidabo",
+   41.4226,
+   2.1189
+  ],
+  [
+   "El Prat Airport",
+   41.2974,
+   2.0833
+  ],
+  [
+   "Badalona",
+   41.45,
+   2.2474
+  ],
+  [
+   "Sant Cugat",
+   41.4723,
+   2.0861
+  ]
+ ],
+ "scenarios": [
+  {
+   "id": "blur",
+   "title": "Blur finds Tibidabo",
+   "short": "Without blur, everyone stops at the Carmel hill",
+   "start": [
+    41.4199,
+    2.1879
+   ],
+   "cell": [
+    261,
+    185
+   ],
+   "params": {
+    "blur": 4,
+    "anneal": true
+   },
+   "blurb": "Blurring the map melts the small hills, so all four climbers head for the big ridge behind the city. The blur then fades out and they settle on the real summit.",
+   "watch": "all four heading for Tibidabo at 497 m. Set Terrain blur to 0 and they all stop on the Turó de la Rovira (229 m), the hill with the Carmel bunkers.",
+   "focus": {
+    "cell": [
+     206,
+     160
+    ],
+    "k": 7.5
+   }
+  },
+  {
+   "id": "swim",
+   "title": "Momentum goes for a swim",
+   "short": "It overshoots Montjuïc and rolls out to sea",
+   "start": [
+    41.373,
+    2.1527
+   ],
+   "cell": [
+    212,
+    272
+   ],
+   "params": {
+    "lr": 700,
+    "beta": 0.98
+   },
+   "blurb": "Montjuïc rises right beside the port. Momentum keeps the speed it built up, so with a big step size it overshoots the summit, rolls on down the far side and out over the coast. The others take the same big steps and settle on the hill.",
+   "watch": "the gold square sailing past Montjuïc and ending in the Mediterranean while the others stop on the 176 m summit. Lower the learning rate and it stays on the hill.",
+   "focus": {
+    "cell": [
+     236,
+     335
+    ],
+    "k": 2.2
+   }
+  },
+  {
+   "id": "speed",
+   "title": "A little speed helps",
+   "short": "Momentum rolls out of a bump the others get stuck on",
+   "start": [
+    41.4026,
+    2.1433
+   ],
+   "cell": [
+    199,
+    217
+   ],
+   "params": {},
+   "blurb": "SGD, AdamW and Muon walk uphill and stop on the first bump they find. Momentum carries its speed across the shallow dip beyond it and keeps climbing the Collserola slope.",
+   "watch": "the three careful climbers stopping at about 115 m while the gold square climbs past them to around 450 m.",
+   "focus": {
+    "cell": [
+     150,
+     175
+    ],
+    "k": 7
+   }
+  }
+ ]
+}
